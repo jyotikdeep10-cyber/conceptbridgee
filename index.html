@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConceptBridge — GATE EE Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0D1117;
+--surface:#161B22;
+--surface2:#1C2333;
+--border:#21262D;
+--border2:#30363D;
+--text:#E6EDF3;
+--text-muted:#7D8590;
+--text-dim:#484F58;
+--accent:#00B4D8;
+--accent-dark:#0096B7
+--accent-glow:#00B4D820;
+--amber:#F0A500;
+--amber-light:#F0A50015;
+--green:#3FB950;
+--green-light:#3FB95015;
+--red:#F85149;
+--purple:#BC8CFF;
+--purple-light:#BC8CFF15;
+--font:'IBM Plex Sans',sans-serif;
+--mono:'IBM Plex Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+
+/* Grid lines background */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.3;pointer-events:none;z-index:0}
+
+/* Header */
+.header{background:var(--surface);border-bottom:1px solid var(--border2);padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:relative;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:30px;height:30px;background:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#0D1117;font-size:15px}
+.logo-text{font-size:15px;font-weight:500;color:var(--text);letter-spacing:-0.2px}
+.logo-sub{font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.header-badges{display:flex;gap:8px;align-items:center}
+.hbadge{display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 8px;border-radius:4px;font-family:var(--mono);border:1px solid}
+.hbadge.cyan{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.hbadge.green{color:var(--green);border-color:var(--green);background:var(--green-light)}
+.hbadge.amber{color:var(--amber);border-color:var(--amber);background:var(--amber-light)}
+.dot-pulse{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* Main */
+.main{display:flex;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* Sidebar */
+.sidebar{width:240px;background:var(--surface);border-right:1px solid var(--border2);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-section{padding:14px}
+.sec-title{font-size:10px;font-weight:500;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-family:var(--mono)}
+
+/* Stats */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.stat{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 10px}
+.stat-num{font-size:22px;font-weight:500;font-family:var(--mono)}
+.stat-num.cyan{color:var(--accent)}
+.stat-num.amber{color:var(--amber)}
+.stat-num.green{color:var(--green)}
+.stat-num.red{color:var(--red)}
+.stat-label{font-size:10px;color:var(--text-muted);margin-top:1px}
+
+/* Topics */
+.topic-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;cursor:pointer;transition:background 0.12s;margin-bottom:1px;font-size:12px;border:1px solid transparent}
+.topic-item:hover{background:var(--surface2);border-color:var(--border)}
+.topic-item.active{background:var(--accent-glow);border-color:var(--accent);color:var(--accent)}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.tdot.done{background:var(--green)}
+.tdot.weak{background:var(--amber)}
+.tdot.pending{background:var(--border2)}
+.tname{flex:1}
+.tweightage{font-size:10px;color:var(--text-dim);font-family:var(--mono)}
+
+.divider{height:1px;background:var(--border2);margin:4px 14px}
+
+/* Books */
+.book-item{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:11px;color:var(--text-muted);font-family:var(--mono)}
+.bdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+/* Chat */
+.chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* Deep search bar */
+.deep-search{background:var(--surface);border-bottom:1px solid var(--border2);padding:8px 20px;display:flex;align-items:center;gap:8px}
+.ds-label{font-size:11px;color:var(--accent);font-family:var(--mono);white-space:nowrap}
+.ds-bar{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:4px 10px;font-size:11px;font-family:var(--mono);color:var(--text-muted);display:flex;align-items:center;gap:6px;overflow:hidden}
+.ds-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-toggle{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted);white-space:nowrap;cursor:pointer}
+.ds-toggle input[type=checkbox]{accent-color:var(--accent)}
+
+.chat-messages{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+
+/* Messages */
+.msg{display:flex;gap:10px;max-width:85%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.mavatar{width:28px;height:28px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;border:1px solid}
+.agent-av{background:var(--accent-glow);border-color:var(--accent);color:var(--accent)}
+.user-av{background:var(--purple-light);border-color:var(--purple);color:var(--purple);font-size:11px;font-weight:500;font-family:var(--mono)}
+.mbubble{padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.65}
+.agent-bub{background:var(--surface);border:1px solid var(--border2);color:var(--text)}
+.user-bub{background:var(--surface2);border:1px solid var(--accent);color:var(--text)}
+
+/* Deep search trace */
+.search-trace{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:8px 12px;font-size:11px;font-family:var(--mono);color:var(--text-muted);margin-bottom:8px}
+.trace-line{display:flex;align-items:center;gap:6px;padding:2px 0;color:var(--text-dim)}
+.trace-line.hit{color:var(--green)}
+.trace-line.searching{color:var(--accent)}
+.trace-book{color:var(--amber)}
+
+/* Prereq card */
+.prereq-card{background:var(--amber-light);border:1px solid var(--amber);border-radius:6px;padding:10px 14px;font-size:12px;margin-bottom:8px}
+.prereq-title{font-weight:500;color:var(--amber);margin-bottom:6px;display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px}
+.prereq-item{display:flex;align-items:center;gap:6px;padding:2px 0;color:#E6EDF3;font-size:12px}
+
+/* Concept explanation */
+.concept-block{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:10px 14px;margin-bottom:8px}
+.concept-tag{font-size:10px;font-family:var(--mono);color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.concept-content{font-size:13px;line-height:1.7;color:var(--text)}
+code{background:var(--bg);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+
+/* GATE card */
+.gate-card{background:var(--purple-light);border:1px solid var(--purple);border-radius:6px;padding:10px 14px;margin-bottom:8px}
+.gate-title{font-size:11px;font-family:var(--mono);color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.gate-q{font-size:13px;line-height:1.6;color:var(--text);margin-bottom:10px}
+.gate-opts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.gopt{background:var(--surface);border:1px solid var(--border2);border-radius:5px;padding:6px 10px;font-size:12px;cursor:pointer;transition:all 0.12s;color:var(--text-muted);font-family:var(--mono)}
+.gopt:hover{border-color:var(--purple);color:var(--purple)}
+.gopt.selected{background:var(--purple-light);border-color:var(--purple);color:var(--purple)}
+.gopt.correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.gopt.wrong{background:#F8514915;border-color:var(--red);color:var(--red)}
+
+/* Book ref badge */
+.bref{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border2);color:var(--amber);font-size:10px;padding:2px 7px;border-radius:3px;margin:4px 2px 0;font-family:var(--mono)}
+
+/* Feynman */
+.feynman-card{background:var(--accent-glow);border:1px solid var(--accent);border-radius:6px;padding:10px 14px;font-size:13px}
+.feynman-title{font-size:11px;font-family:var(--mono);color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+
+/* Image preview in message */
+.img-msg{border-radius:6px;overflow:hidden;border:1px solid var(--border2);max-width:180px;margin-bottom:6px}
+.img-msg img{width:100%;display:block}
+
+/* Input area */
+.input-area{background:var(--surface);border-top:1px solid var(--border2);padding:12px 20px}
+.upload-bar{display:none;align-items:center;gap:8px;padding:6px 10px;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;margin-bottom:8px;font-size:11px;font-family:var(--mono);color:var(--text-muted)}
+.upload-bar.show{display:flex}
+.uthumb{width:32px;height:32px;border-radius:4px;object-fit:cover}
+.rm-img{margin-left:auto;cursor:pointer;color:var(--red)}
+.irow{display:flex;align-items:flex-end;gap:8px}
+.ibox{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:9px 12px;font-family:var(--font);font-size:13px;color:var(--text);resize:none;outline:none;line-height:1.5;min-height:40px;max-height:100px;transition:border 0.12s}
+.ibox:focus{border-color:var(--accent)}
+.ibox::placeholder{color:var(--text-dim)}
+.ibtn{width:36px;height:36px;border:1px solid var(--border2);background:var(--surface2);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all 0.12s;flex-shrink:0}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}
+.sbtn{width:36px;height:36px;background:var(--accent);border:none;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#0D1117;transition:all 0.12s;flex-shrink:0;font-size:15px}
+.sbtn:hover{background:var(--accent-dark)}
+#finput{display:none}
+.hint{font-size:10px;color:var(--text-dim);font-family:var(--mono);margin-top:6px;text-align:center}
+
+/* Quick chips */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{background:var(--surface2);border:1px solid var(--border2);border-radius:4px;padding:3px 10px;font-size:11px;cursor:pointer;transition:all 0.12s;color:var(--text-muted);font-family:var(--mono)}
+.chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+
+/* Right panel */
+.rpanel{width:210px;background:var(--surface);border-left:1px solid var(--border2);padding:14px;flex-shrink:0;overflow-y:auto}
+.rtitle{font-size:10px;font-weight:500;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-family:var(--mono)}
+.cnode{background:var(--surface2);border:1px solid var(--border2);border-radius:5px;padding:7px 9px;font-size:11px;margin-bottom:4px;border-left:2px solid var(--border2);cursor:pointer;transition:all 0.12s;font-family:var(--mono)}
+.cnode:hover{border-left-color:var(--accent)}
+.cnode.current{border-left-color:var(--accent);background:var(--accent-glow);color:var(--accent)}
+.cnode.cdone{border-left-color:var(--green);opacity:0.7}
+.cnode-name{font-weight:500;color:var(--text);margin-bottom:1px}
+.cnode.current .cnode-name{color:var(--accent)}
+.cnode.cdone .cnode-name{color:var(--green)}
+.cnode-meta{color:var(--text-dim);font-size:10px}
+.arr{text-align:center;color:var(--text-dim);margin:2px 0;font-size:13px}
+
+/* Review items */
+.rev-item{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px;font-family:var(--mono)}
+.rev-topic{color:var(--text-muted)}
+.rev-due.urgent{color:var(--red)}
+.rev-due.soon{color:var(--amber)}
+
+/* Typing */
+.typing{display:flex;gap:3px;align-items:center;padding:4px 0}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:0.2s}
+.typing span:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon"><i class="ti ti-circuit-cell" aria-hidden="true"></i></div>
+    <div>
+      <div class="logo-text">ConceptBridge</div>
+      <div class="logo-sub">GATE EE Companion v1.0</div>
+    </div>
+  </div>
+  <div class="header-badges">
+    <div class="hbadge cyan"><div class="dot-pulse"></div>RAG Active</div>
+    <div class="hbadge green"><div class="dot-pulse"></div>MongoDB</div>
+    <div class="hbadge amber"><i class="ti ti-books" aria-hidden="true"></i>3 Books Loaded</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sec-title">Progress</div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num cyan">3</div><div class="stat-label">Studied</div></div>
+        <div class="stat"><div class="stat-num amber">2</div><div class="stat-label">Due Review</div></div>
+        <div class="stat"><div class="stat-num green">18</div><div class="stat-label">Total</div></div>
+        <div class="stat"><div class="stat-num red">5</div><div class="stat-label">Weak</div></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="sidebar-section">
+      <div class="sec-title">GATE Topics</div>
+      <div class="topic-item active"><div class="tdot done"></div><div class="tname">ABCD Parameters</div><div class="tweightage">VH</div></div>
+      <div class="topic-item"><div class="tdot done"></div><div class="tname">Laplace Transform</div><div class="tweightage">VH</div></div>
+      <div class="topic-item"><div class="tdot weak"></div><div class="tname">Cauer Form</div><div class="tweightage">VH</div></div>
+      <div class="topic-item"><div class="tdot done"></div><div class="tname">Transmission Lines</div><div class="tweightage">VH</div></div>
+      <div class="topic-item"><div class="tdot weak"></div><div class="tname">Poynting Vector</div><div class="tweightage">H</div></div>
+      <div class="topic-item"><div class="tdot pending"></div><div class="tname">Network Theorems</div><div class="tweightage">VH</div></div>
+      <div class="topic-item"><div class="tdot pending"></div><div class="tname">Maxwell Equations</div><div class="tweightage">VH</div></div>
+      <div class="topic-item"><div class="tdot pending"></div><div class="tname">Foster Form</div><div class="tweightage">H</div></div>
+      <div class="topic-item"><div class="tdot pending"></div><div class="tname">Z Y H Parameters</div><div class="tweightage">H</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="sidebar-section">
+      <div class="sec-title">Books Loaded</div>
+      <div class="book-item"><div class="bdot" style="background:var(--accent)"></div>ravish_singh.pdf</div>
+      <div class="book-item"><div class="bdot" style="background:var(--green)"></div>sk_bhattacharya.pdf</div>
+      <div class="book-item"><div class="bdot" style="background:var(--amber)"></div>sadiku.pdf</div>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-area">
+
+    <!-- Deep search bar -->
+    <div class="deep-search">
+      <span class="ds-label">// deep_search</span>
+      <div class="ds-bar" id="ds-status">
+        <i class="ti ti-search" style="font-size:12px" aria-hidden="true"></i>
+        <span>Ready — searching across Ravish Singh + SK Bhattacharya + Sadiku</span>
+      </div>
+      <label class="ds-toggle">
+        <input type="checkbox" id="deep-toggle" checked>
+        deep mode
+      </label>
+    </div>
+
+    <div class="chat-messages" id="chat">
+
+      <!-- Welcome -->
+      <div class="msg">
+        <div class="mavatar agent-av"><i class="ti ti-circuit-cell" aria-hidden="true"></i></div>
+        <div>
+          <div class="mbubble agent-bub">
+            <span style="color:var(--accent);font-family:var(--mono);font-size:11px">// CONCEPTBRIDGE ONLINE</span><br><br>
+            Namaste! Main tumhara GATE EE companion hoon.<br><br>
+            Main sirf tumhari books se padhata hoon — Ravish Singh, SK Bhattacharya, Sadiku. Random internet se nahi.<br><br>
+            Har concept ke liye: <span style="color:var(--accent)">Intuition → Math → Derivation → GATE PYQ</span>
+          </div>
+          <div class="chips">
+            <div class="chip" onclick="sendChip('Explain ABCD Parameters with physical intuition')">ABCD Parameters</div>
+            <div class="chip" onclick="sendChip('Teach me Cauer Form step by step')">Cauer Form</div>
+            <div class="chip" onclick="sendChip('What is Poynting Vector physically?')">Poynting Vector</div>
+            <div class="chip" onclick="sendChip('Explain Transmission Lines from basics')">Transmission Lines</div>
+            <div class="chip" onclick="sendChip('Give me a GATE PYQ on Two-port Networks')">GATE PYQ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deep search trace example -->
+      <div class="msg">
+        <div class="mavatar agent-av"><i class="ti ti-circuit-cell" aria-hidden="true"></i></div>
+        <div>
+          <div class="search-trace">
+            <div class="trace-line searching"><i class="ti ti-search" style="font-size:11px" aria-hidden="true"></i> deep_search("ABCD parameters") ...</div>
+            <div class="trace-line hit"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> <span class="trace-book">ravish_singh.pdf</span> → Ch.8, pg.412 — 3 chunks</div>
+            <div class="trace-line hit"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> <span class="trace-book">sk_bhattacharya.pdf</span> → Ch.6, pg.287 — 2 chunks</div>
+            <div class="trace-line" style="color:var(--text-dim)"><i class="ti ti-minus" style="font-size:11px" aria-hidden="true"></i> <span class="trace-book">sadiku.pdf</span> → not relevant, skipped</div>
+            <div class="trace-line" style="color:var(--green)"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> synthesis complete — 5 chunks merged</div>
+          </div>
+
+          <div class="prereq-card">
+            <div class="prereq-title"><i class="ti ti-alert-triangle" style="font-size:11px" aria-hidden="true"></i> foundation_check()</div>
+            <div class="prereq-item"><i class="ti ti-check" style="color:var(--green);font-size:12px" aria-hidden="true"></i> KVL / KCL</div>
+            <div class="prereq-item"><i class="ti ti-check" style="color:var(--green);font-size:12px" aria-hidden="true"></i> Network Theorems</div>
+            <div class="prereq-item"><i class="ti ti-check" style="color:var(--green);font-size:12px" aria-hidden="true"></i> Two-port Networks</div>
+            <div class="prereq-item" style="color:var(--accent)"><i class="ti ti-arrow-right" style="font-size:12px" aria-hidden="true"></i> ready → ABCD Parameters</div>
+          </div>
+
+          <div class="concept-block">
+            <div class="concept-tag"><i class="ti ti-bulb" style="font-size:11px" aria-hidden="true"></i> intuition_first()</div>
+            <div class="concept-content">
+              Socho ek black box hai — 2 ports hain, input aur output. Andar kya hai pata nahi. <strong style="color:var(--accent)">ABCD parameters</strong> tumhe batate hain: agar main input pe V aur I apply karun, output pe kya milega.<br><br>
+              It's like a transmission remote control — ek side ka signal doosri side ko control karta hai.
+            </div>
+            <div>
+              <span class="bref"><i class="ti ti-book" style="font-size:10px" aria-hidden="true"></i> Ravish Singh Ch.8</span>
+              <span class="bref"><i class="ti ti-book" style="font-size:10px" aria-hidden="true"></i> SK Bhattacharya Ch.6</span>
+            </div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-title"><i class="ti ti-clipboard-text" style="font-size:11px" aria-hidden="true"></i> GATE_PYQ — 2021</div>
+            <div class="gate-q">For a two-port network, if V₁ = AV₂ - BI₂ and I₁ = CV₂ - DI₂, the value of A for a series impedance Z is:</div>
+            <div class="gate-opts">
+              <div class="gopt" onclick="pickOpt(this,false)">A) Z</div>
+              <div class="gopt correct" onclick="pickOpt(this,true)">B) 1</div>
+              <div class="gopt" onclick="pickOpt(this,false)">C) 0</div>
+              <div class="gopt" onclick="pickOpt(this,false)">D) 1/Z</div>
+            </div>
+          </div>
+
+          <div class="feynman-card">
+            <div class="feynman-title"><i class="ti ti-writing" style="font-size:11px" aria-hidden="true"></i> feynman_test()</div>
+            Ab tum mujhe explain karo — main ek junior student hoon. ABCD parameters physically kya represent karte hain?
+          </div>
+        </div>
+      </div>
+
+      <!-- User with image -->
+      <div class="msg user">
+        <div class="mavatar user-av">J</div>
+        <div>
+          <div class="img-msg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Two_port.svg/280px-Two_port.svg.png" alt="circuit" onerror="this.style.display='none'">
+          </div>
+          <div class="mbubble user-bub">Is circuit ka ABCD parameter nikalo</div>
+        </div>
+      </div>
+
+      <!-- Vision response -->
+      <div class="msg">
+        <div class="mavatar agent-av"><i class="ti ti-circuit-cell" aria-hidden="true"></i></div>
+        <div>
+          <div class="search-trace">
+            <div class="trace-line searching"><i class="ti ti-photo-scan" style="font-size:11px" aria-hidden="true"></i> vision_scan() → two-port network detected</div>
+            <div class="trace-line hit"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> circuit_type: ladder network</div>
+          </div>
+          <div class="mbubble agent-bub">
+            Circuit scan kiya — ye ek <code>ladder two-port</code> hai.<br><br>
+            <strong style="color:var(--accent)">Step 1:</strong> Port 2 open karo (I₂ = 0)<br>
+            → <code>A = V₁/V₂</code> aur <code>C = I₁/V₂</code><br><br>
+            <strong style="color:var(--accent)">Step 2:</strong> Port 2 short karo (V₂ = 0)<br>
+            → <code>B = -V₁/I₂</code> aur <code>D = -I₁/I₂</code>
+            <span class="bref"><i class="ti ti-book" style="font-size:10px" aria-hidden="true"></i> Ravish Singh Ch.8, pg.415</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="upload-bar" id="upbar">
+        <img class="uthumb" id="uthumb" src="" alt="uploaded">
+        <span id="uname" style="font-size:11px">image.jpg</span>
+        <i class="ti ti-x rm-img" onclick="rmImg()" aria-hidden="true"></i>
+      </div>
+      <div class="irow">
+        <input type="file" id="finput" accept="image/*" onchange="handleImg(event)">
+        <button class="ibtn" onclick="document.getElementById('finput').click()" title="Upload circuit diagram or question">
+          <i class="ti ti-photo-up" aria-hidden="true"></i>
+        </button>
+        <textarea class="ibox" id="msginput" placeholder="concept poochho, doubt karo, GATE question upload karo..." rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"
+          oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+        <button class="sbtn" onclick="send()">
+          <i class="ti ti-send" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="hint">Enter to send &nbsp;·&nbsp; Shift+Enter for new line &nbsp;·&nbsp; image upload for circuit/question scan</div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="rpanel">
+    <div class="rtitle">Concept Path</div>
+    <div class="cnode cdone"><div class="cnode-name">KVL / KCL</div><div class="cnode-meta">foundation</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode cdone"><div class="cnode-name">Network Theorems</div><div class="cnode-meta">VH weightage</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode cdone"><div class="cnode-name">Laplace Transform</div><div class="cnode-meta">VH weightage</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode cdone"><div class="cnode-name">Network Functions</div><div class="cnode-meta">H weightage</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode cdone"><div class="cnode-name">Two-port Networks</div><div class="cnode-meta">VH weightage</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode current"><div class="cnode-name">ABCD Parameters</div><div class="cnode-meta">you are here</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode"><div class="cnode-name">Network Synthesis</div><div class="cnode-meta">H weightage</div></div>
+    <div class="arr"><i class="ti ti-arrow-down" aria-hidden="true"></i></div>
+    <div class="cnode"><div class="cnode-name">Cauer Form</div><div class="cnode-meta">VH weightage</div></div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border2)">
+      <div class="rtitle">7-Day Review</div>
+      <div class="rev-item"><span class="rev-topic">Laplace</span><span class="rev-due urgent">today</span></div>
+      <div class="rev-item"><span class="rev-topic">Poynting</span><span class="rev-due soon">2 days</span></div>
+      <div class="rev-item" style="border:none"><span class="rev-topic">T-Lines</span><span class="rev-due" style="color:var(--text-dim)">5 days</span></div>
+    </div>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border2)">
+      <div class="rtitle">Session</div>
+      <div style="font-size:10px;font-family:var(--mono);color:var(--text-dim);line-height:2">
+        <div>student: <span style="color:var(--accent)">Jyoti</span></div>
+        <div>session: <span style="color:var(--green)">active</span></div>
+        <div>db: <span style="color:var(--green)">connected</span></div>
+        <div>rag: <span style="color:var(--green)">loaded</span></div>
+        <div>books: <span style="color:var(--amber)">3/9</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let uploadedImg = null;
+
+function handleImg(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    uploadedImg = ev.target.result;
+    document.getElementById('uthumb').src = ev.target.result;
+    document.getElementById('uname').textContent = file.name;
+    document.getElementById('upbar').classList.add('show');
+  };
+  reader.readAsDataURL(file);
+}
+
+function rmImg(){
+  uploadedImg = null;
+  document.getElementById('upbar').classList.remove('show');
+  document.getElementById('finput').value = '';
+}
+
+function sendChip(t){
+  document.getElementById('msginput').value = t;
+  send();
+}
+
+function pickOpt(el, correct){
+  el.closest('.gate-opts').querySelectorAll('.gopt').forEach(o=>{
+    o.classList.remove('selected','correct','wrong');
+  });
+  el.classList.add(correct ? 'correct' : 'wrong');
+  if(!correct){
+    el.closest('.gate-opts').querySelectorAll('.gopt')[1].classList.add('correct');
+  }
+}
+
+function updateDS(text){
+  document.getElementById('ds-status').querySelector('span').textContent = text;
+}
+
+async function send(){
+  const input = document.getElementById('msginput');
+  const text = input.value.trim();
+  if(!text && !uploadedImg) return;
+  const chat = document.getElementById('chat');
+  const deep = document.getElementById('deep-toggle').checked;
+
+  const uDiv = document.createElement('div');
+  uDiv.className = 'msg user';
+  let uc = '';
+  if(uploadedImg) uc += `<div class="img-msg"><img src="${uploadedImg}" alt="uploaded"></div>`;
+  if(text) uc += `<div class="mbubble user-bub">${text}</div>`;
+  uDiv.innerHTML = `<div class="mavatar user-av">J</div><div>${uc}</div>`;
+  chat.appendChild(uDiv);
+  input.value = ''; input.style.height='auto';
+
+  if(deep) updateDS(`searching: "${text.substring(0,40)}..."`)
+
+  // Typing indicator
+  const tDiv = document.createElement('div');
+  tDiv.className = 'msg';
+  tDiv.innerHTML = `<div class="mavatar agent-av"><i class="ti ti-circuit-cell"></i></div><div class="mbubble agent-bub"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  chat.appendChild(tDiv);
+  chat.scrollTop = chat.scrollHeight;
+
+  // Real API call
+  try {
+    const formData = new FormData();
+    formData.append('message', text);
+    if(uploadedImg){
+      const blob = await fetch(uploadedImg).then(r=>r.blob());
+      formData.append('image', blob, 'question.jpg');
+    }
+    rmImg();
+
+    const res = await fetch('/chat', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+
+    tDiv.remove();
+    updateDS('Ready — searching across Ravish Singh + SK Bhattacharya + Sadiku');
+
+    const rDiv = document.createElement('div');
+    rDiv.className = 'msg';
+
+    let trace = deep ? `<div class="search-trace">
+      <div class="trace-line searching"><i class="ti ti-search" style="font-size:11px"></i> deep_search("${text.substring(0,30)}") ...</div>
+      ${data.sources.map(s=>`<div class="trace-line hit"><i class="ti ti-check" style="font-size:11px"></i> <span class="trace-book">${s}</span> → chunks found</div>`).join('')}
+      <div class="trace-line" style="color:var(--green)"><i class="ti ti-check" style="font-size:11px"></i> synthesis complete</div>
+    </div>` : '';
+
+    rDiv.innerHTML = `<div class="mavatar agent-av"><i class="ti ti-circuit-cell"></i></div><div>${trace}<div class="mbubble agent-bub">${data.answer.replace(/\n/g,'<br>')}<span class="bref"><i class="ti ti-book" style="font-size:10px"></i> RAG Active</span></div></div>`;
+    chat.appendChild(rDiv);
+    chat.scrollTop = chat.scrollHeight;
+
+  } catch(err) {
+    tDiv.remove();
+    console.error(err);
+  }
+}
+
+</script>
+</body>
+</html>
